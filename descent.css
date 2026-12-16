@@ -18,6 +18,7 @@
  font-family:var(--sans);color:var(--text);background:var(--bg);
 }
 :root:lang(zh){--serif:Georgia,DescentTitleSC,"SimSun",serif}
+:root:lang(ja){--serif:Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
 body{background:#100f10}
 .topbar{background:linear-gradient(#1c1919f7,#151213fa);border-bottom-color:#756044;box-shadow:0 3px 16px #05030480}
 .nav-logo{width:clamp(115px,9.5vw,146px)}

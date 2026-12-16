@@ -23,7 +23,39 @@
     newsPartner:"WILDPLAN 与 RED BRICK HOUSE 签订发行协议", infoTitle:"游戏信息", infoRelease:"发售日期", infoSoon:"即将推出", infoPlatform:"平台",
     infoGenre:"类型", infoRogue:"单人动作肉鸽", infoControl:"操作方式", infoPad:"完全支持控制器", infoSpecs:"在 Steam 查看配置要求"
   };
-  window.GAME_BODY = { en:english, zh:chinese };
+  const japanese = {
+  "combatTitle": "人間と悪魔",
+  "combatIntro": "人間の姿では、剣で攻撃を防ぎ、受け流して戦います。刻印が満ちたら、好きなタイミングで悪魔に変身できます。",
+  "combatHuman": "人間の剣術",
+  "combatDemon": "悪魔の力",
+  "combatFootage": "ゲームプレイ映像",
+  "buildTitle": "死んでも残る刻印",
+  "buildCopy": "黒域を訪れるたびに、カードと悪魔のスキルの新たな組み合わせを試しましょう。ローガンが倒れても、身体に刻んだ刻印は残ります。",
+  "buildCards": "カード",
+  "buildSkills": "悪魔のスキル",
+  "buildNodes": "永続する刻印ノード",
+  "realmTitle": "黒域を探索",
+  "realmIntro": "黒域は足を踏み入れるたびに道が変わります。\n回復の泉で体力を補い、祭壇を見つけたら試練に挑んでみましょう。",
+  "realmForest": "森の道",
+  "realmBoss": "ガープ",
+  "realmMerchant": "悪魔商人",
+  "realmContract": "契約",
+  "newsTitle": "開発ニュース",
+  "newsAll": "ニュース一覧",
+  "newsGstar": "G-STAR 2026でLemegetonを試遊出展",
+  "newsGstarDetail": "11月19日〜22日・釜山BEXCO第2展示場1階、RED BRICK HOUSEブース。",
+  "newsPartner": "WILDPLANとRED BRICK HOUSEがパブリッシング契約を締結",
+  "infoTitle": "ゲーム情報",
+  "infoRelease": "発売日",
+  "infoSoon": "発売予定",
+  "infoPlatform": "プラットフォーム",
+  "infoGenre": "ジャンル",
+  "infoRogue": "シングルプレイ・アクションローグライト",
+  "infoControl": "操作方法",
+  "infoPad": "キーボード・ゲームパッド",
+  "infoSpecs": "PC動作環境を確認"
+};
+  window.GAME_BODY = { en:english, zh:chinese, ja:japanese };
 
   const combat = document.getElementById("fight");
   const realm = document.getElementById("realm");
@@ -33,6 +65,50 @@
   const scenes = [...realm.querySelectorAll("[data-scene]")];
   const image = document.getElementById("scene-image");
   const descriptions = {
+    ja: {
+  "groups": [
+    "戦い方",
+    "黒域のスクリーンショット"
+  ],
+  "human": [
+    "攻撃が当たる瞬間に剣で受け流しましょう。\n敵の体勢が崩れたら、踏み込んでとどめの一撃を叩き込めます。",
+    "ローガンが剣を構えて敵の攻撃を受け流す場面"
+  ],
+  "demon": [
+    "悪魔に変身すると攻撃が速くなり、一撃ごとの威力も増します。敵に接近して、連続攻撃を浴びせましょう。",
+    "悪魔に変身したローガンが連続攻撃を繰り出す場面"
+  ],
+  "trap": [
+    "床の罠",
+    "通路の床を不用意に踏むと、鎖鎌が飛び出したり炎が噴き上がったりする。",
+    "ローガンの足元にある、赤く表示された通路の踏み板"
+  ],
+  "fissure": [
+    "赤い魔法陣",
+    "ゼルカとベルフェゴールの魔法陣がローガンの足元まで広がる。",
+    "魔法陣の間に立つローガン。画面上部にゼルカとベルフェゴールの名前が表示されている。"
+  ],
+  "forest": [
+    "森の道",
+    "森の道でガードとローリングを学ぶ。剣を構えて防いでいる間は移動できない。",
+    "森の道で攻撃を防ぐローガン。画面左側にはガードとローリングの操作方法が表示されている。"
+  ],
+  "boss": [
+    "ガープ",
+    "ガープが飛び上がると、ローガンの足元から赤い衝撃波が広がる。",
+    "宙に浮かぶガープと、地面に広がる赤い衝撃波"
+  ],
+  "merchant": [
+    "悪魔商人",
+    "たいまつのそばで出会う悪魔商人。話しかけると、3つの契約を提示する。",
+    "たいまつのそばで悪魔商人と向き合うローガン"
+  ],
+  "contract": [
+    "契約",
+    "左の印章は攻撃力を高める契約。その代わり、ローガンの最大体力が100から80に減る。",
+    "3つの赤い印章のうち、左のBlood Contractを選択した画面"
+  ]
+},
     ko: {
       groups:["전투 방식","흑역 스크린샷"],
       human:["적의 공격이 닿는 순간 검으로 받아치세요.\n적이 휘청이면 파고들어 마무리 공격을 넣을 수 있습니다.","로건이 검을 들어 적의 공격을 받아치는 장면"],

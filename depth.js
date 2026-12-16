@@ -37,7 +37,26 @@
     depthContractName: "Blood Contract의 효과",
     depthOfferClose: "상인에게 돌아가기"
   };
-  const languageCopy = {ko:korean, en:english, zh:chinese};
+  const japanese = {
+  "depthEnemyTitle": "悪魔とボス",
+  "depthEnemyLead": "黒域には30種類を超える悪魔と、6体のボスが待ち受けています。\n初めて戦う相手なら、まず攻撃の直前の動きをよく観察しましょう。",
+  "depthBossWatch": "ボス戦を再生",
+  "depthDemonWatch": "戦闘シーンを再生",
+  "depthBossName": "ボス・ガープ",
+  "depthBossCaption": "狭い橋の上でガープとローガンが激突する。",
+  "depthDemonName": "悪魔との接近戦",
+  "depthDemonCaption": "火花が飛び散る中、ローガンは敵に接近して攻撃を続ける。",
+  "depthPactTitle": "悪魔商人との契約",
+  "depthPactLead": "黒域で出会う悪魔商人と契約を結べば、力を借りることができます。\nその力を使うほどローガンは堕落し、やがて呪いを受けます。",
+  "depthDeal": "この契約を結ぶと、攻撃力が20増え、最大体力が20減ります。",
+  "depthOfferOpen": "契約の条件を見る",
+  "depthOfferClose": "商人のもとに戻る",
+  "depthMerchantName": "黒域の悪魔商人",
+  "depthContractName": "Blood Contractの効果",
+  "depthMerchantAlt": "たいまつのそばで悪魔商人に出会うローガン",
+  "depthContractAlt": "Blood Contractを選択した際の能力値。最大体力が100から80に減り、攻撃力が20増える。"
+};
+  const languageCopy = {ko:korean, en:english, zh:chinese, ja:japanese};
   window.DEPTH_COPY = languageCopy;
   let language = "ko";
   let contractVisible = false;

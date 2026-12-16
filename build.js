@@ -1,6 +1,30 @@
 "use strict";
 
 window.BUILD_COPY = {
+  ja: {
+  "growthHeading": "カードと刻印",
+  "growthIntro": "パリィに慣れたら、その直後の攻撃を強化するカードを集めてみましょう。\n悪魔を召喚して代わりに戦わせる組み合わせもあります。",
+  "growthArt": "カードに描かれた7体の悪魔",
+  "growthCards": "カードとセット効果",
+  "growthCardsCount": "カード100枚以上・セット効果40種類",
+  "growthCardsText": "カードを1枚ずつ集めてセットを完成させると、追加効果が得られます。",
+  "growthCardsExample": "この分かれ道の1枚目のカードは、パリィ成功後の次の直接攻撃のダメージを40%高めます。ガードをよく使うなら、スタミナを回復する2枚目のカードがおすすめです。",
+  "growthChoiceScreen": "カード選択画面",
+  "growthSkills": "悪魔のスキル",
+  "growthSkillsCount": "スキル36種類",
+  "growthSkillsText": "祭壇の試練を乗り越えると、悪魔の名を冠したスキルを習得できます。",
+  "growthSkillsExample": "「悪魔の道」で最初のスキルを選ぶと、敵の攻撃を受け流すたびに3秒間、攻撃力が15上がります。",
+  "growthSkillScreen": "スキル選択画面",
+  "growthBrand": "死んでも残る刻印",
+  "growthBrandCount": "120以上の刻印ノード",
+  "growthBrandText": "黒域で倒れても、ローガンの身体に刻んだ刻印は残ります。次の探索でも、刻印で高めた能力値と強化したスキルをそのまま使えます。",
+  "growthBrandPaths": "攻撃に特化することも、防御をあわせて伸ばすこともできます。つながった刻印は互いに影響するので、隣のノードの効果も確認して選びましょう。",
+  "growthBrandDemo": "STOVEデモで刻印を見る",
+  "growthBrandSteam": "Steamのゲーム紹介",
+  "growthBrandEffect": "戦闘デモで「体力回復」の刻印を解放すると、敵を1体倒すたびに最大体力の1%を回復します。",
+  "growthBrandAlt": "左下の赤い紋様から、刻印のノードがいくつもの道に枝分かれしている。",
+  "growthBrandExample": "戦闘デモの刻印ツリーの一部。ローガンが解放したノードは赤い線でつながっています。"
+},
   ko: {
     growthChoiceScreen: "카드 선택 화면",
     growthSkillScreen: "스킬 선택 화면"

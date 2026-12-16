@@ -11,10 +11,53 @@
     ...Object.fromEntries(labels.map((el) => [el.dataset.t, el.textContent])),
     ...Object.fromEntries(ariaLabels.map((el) => [el.dataset.ariaT, el.getAttribute("aria-label")])),
     ...Object.fromEntries(altLabels.map((el) => [el.dataset.altT, el.alt])),
+    socialAlt:document.querySelector('meta[property="og:image:alt"]').content,
     title:document.title, description:document.querySelector('meta[name="description"]').content
   };
   const translations = {
     ko:korean,
+    ja:{
+      ...window.GAME_BODY?.ja, ...window.DEPTH_COPY?.ja, ...window.BUILD_COPY?.ja,
+        "skip": "本文へ移動",
+  "home": "Lemegeton ホーム",
+  "nav": "メインナビゲーション",
+  "navStory": "世界観",
+  "navCombat": "戦闘",
+  "navMedia": "黒域探索",
+  "navNews": "ニュース",
+  "language": "表示言語",
+  "menu": "メニュー",
+  "heroTitle": "レメゲトン",
+  "heroLine": "人間の刃は、悪魔には通じなかった。",
+  "wish": "Steamでウィッシュリストに追加",
+  "watch": "音声付きで見る",
+  "storyTitle": "黒い洗礼",
+  "storyOne": "黒い洗礼が降り注ぎ、人々は悪魔へと変わった。悪魔の侵入を防いだのは、ノヴァールの城壁だけだった。",
+  "storyTwo": "悪魔と戦うため、ローガンは自らの身体に悪魔の名を刻んだ。そして、たったひとりで城門の外へと向かった。",
+  "storyAlt": "燃え盛る門の前に悪魔が、その隣に銀髪の人物が立っている。",
+  "trailerTitle": "Lemegeton 公式ティザー",
+  "close": "閉じる",
+  "openVideo": "動画を新しいウィンドウで開く",
+  "title": "Lemegeton | 公式サイト",
+  "description": "Lemegeton公式サイト。人間の刃は悪魔には通じなかった。ローガンは自らの身体に悪魔の名を刻み、ひとり黒域へと向かう。ダークファンタジー・アクションローグライト。",
+  "navPact": "契約",
+  "navBuild": "成長",
+  "heroGenre": "ダークファンタジー・アクションローグライト",
+  "discover": "ゲームを知る",
+  "jumpBoss": "悪魔とボス",
+  "jumpPact": "悪魔商人との契約",
+  "jumpBuild": "カードと刻印",
+  "motionStart": "ティザーを再生",
+  "motionPause": "ティザーを一時停止",
+  "motionReplay": "ティザーをもう一度再生",
+  "storyNext": "戦闘映像を見る",
+  "realmTrap": "床の罠",
+  "realmFissure": "赤い魔法陣",
+  "newsDev": "開発ノート第1回・敵が一斉に押し寄せるとき",
+  "newsDevDetail": "WILDPLANが、複数の敵を相手にする戦闘と、剣を振るう際の手応えをどのように磨いているか紹介します。",
+  "credits": "開発：WILDPLAN　販売：RED BRICK HOUSE",
+  "socialAlt": "燃える門の前の悪魔と銀髪の人物、Lemegetonのロゴ"
+    },
     en:{
       ...window.GAME_BODY?.en, ...window.DEPTH_COPY?.en, ...window.BUILD_COPY?.en,
       skip:"Skip to content", home:"Lemegeton home", nav:"Main navigation", navStory:"Story", navCombat:"Combat", navMedia:"Black Realm", navNews:"News", language:"Display language", menu:"Menu",
@@ -63,8 +106,9 @@
       newsDevDetail:"WILDPLAN 分享如何设计与多个敌人同时交战的体验。"
     }
   };
-  const steam = {ko:"koreana",en:"english",zh:"schinese"};
+  const steam = {ko:"koreana",en:"english",zh:"schinese",ja:"japanese"};
   const brandDemo = {
+    ja: ["ko", "낙인 성장"],
     ko: ["ko", "낙인 성장"],
     en: ["en", "Brand Growth"],
     zh: ["zh-cn", "品牌增长"]
@@ -75,10 +119,12 @@
     const copy = translations[lang];
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
     select.value = lang;
+    for (const node of document.querySelectorAll("[data-copy-lang]")) node.lang = lang === "ja" ? "ja" : "en";
     labels.forEach((el) => el.textContent = copy[el.dataset.t] ?? korean[el.dataset.t]);
     ariaLabels.forEach((el) => el.setAttribute("aria-label", copy[el.dataset.ariaT] ?? korean[el.dataset.ariaT]));
     altLabels.forEach((el) => el.alt = copy[el.dataset.altT] ?? korean[el.dataset.altT]);
     document.title = copy.title;
+    document.querySelector('meta[property="og:image:alt"]').content = copy.socialAlt || korean.socialAlt;
     document.querySelector('meta[property="og:title"]').content = copy.title;
     document.querySelector('meta[property="og:description"]').content = copy.description;
     document.querySelector('meta[name="description"]').content = copy.description;
