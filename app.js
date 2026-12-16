@@ -118,6 +118,9 @@
     const lang = Object.hasOwn(translations, value) ? value : "ko";
     const copy = translations[lang];
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+    document.querySelectorAll('a[href="https://redbrickhouse.gg/"], a[href="https://redbrickhouse.gg/ja/"]').forEach(function (link) {
+      link.href = lang === "ja" ? "https://redbrickhouse.gg/ja/" : "https://redbrickhouse.gg/";
+    });
     select.value = lang;
     for (const node of document.querySelectorAll("[data-copy-lang]")) node.lang = lang === "ja" ? "ja" : "en";
     labels.forEach((el) => el.textContent = copy[el.dataset.t] ?? korean[el.dataset.t]);
