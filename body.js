@@ -8,7 +8,7 @@
     buildCards:"Cards", buildSkills:"Demonic skills", buildNodes:"Permanent Brand nodes",
     realmTitle:"The Black Realm", realmIntro:"The paths shift each time you enter. Watch for traps, rest at a healing spring, and earn demonic skills by surviving the trials at the altar.",
     realmForest:"Forest path", realmBoss:"Boss battle", realmMerchant:"Demon Merchant", realmContract:"Contract",
-    newsTitle:"Latest news", newsAll:"All news", newsGstar:"Lemegeton at G-STAR 2026", newsGstarDetail:"November 19–22 at the RED BRICK HOUSE booth, BEXCO Exhibition Center 2, 1F, Busan.",
+    newsTitle:"Latest news", newsAll:"All news", newsGstar:"G-STAR 2026 recap", newsGstarDetail:"Thank you for visiting our booth. The team is reviewing feedback and improving the charged-attack guidance.",
     newsPartner:"WILDPLAN signs a publishing agreement with RED BRICK HOUSE", infoTitle:"Game details", infoRelease:"Release", infoSoon:"Coming soon", infoPlatform:"Platform",
     infoGenre:"Genre", infoRogue:"Single-player action roguelite", infoControl:"Controls", infoPad:"Full controller support", infoSpecs:"PC requirements on Steam"
   };
@@ -19,7 +19,7 @@
     buildCards:"卡牌", buildSkills:"恶魔技能", buildNodes:"永久烙印节点",
     realmTitle:"探索黑域", realmIntro:"每次进入黑域，道路都会变化。避开机关，在恢复之泉稍作喘息。通过祭坛的试炼，就能获得恶魔技能。",
     realmForest:"林间小径", realmBoss:"首领战", realmMerchant:"恶魔商人", realmContract:"契约",
-    newsTitle:"开发动态", newsAll:"全部动态", newsGstar:"Lemegeton 亮相 G-STAR 2026", newsGstarDetail:"11月19日至22日，釜山 BEXCO 第二展馆一楼，RED BRICK HOUSE 展位。",
+    newsTitle:"开发动态", newsAll:"全部动态", newsGstar:"G-STAR 2026 回顾", newsGstarDetail:"感谢各位到访展位。团队正在整理现场反馈，并完善蓄力攻击指引。",
     newsPartner:"WILDPLAN 与 RED BRICK HOUSE 签订发行协议", infoTitle:"游戏信息", infoRelease:"发售日期", infoSoon:"即将推出", infoPlatform:"平台",
     infoGenre:"类型", infoRogue:"单人动作肉鸽", infoControl:"操作方式", infoPad:"完全支持控制器", infoSpecs:"在 Steam 查看配置要求"
   };
@@ -42,8 +42,8 @@
   "realmContract": "契約",
   "newsTitle": "開発ニュース",
   "newsAll": "ニュース一覧",
-  "newsGstar": "G-STAR 2026でLemegetonを試遊出展",
-  "newsGstarDetail": "11月19日〜22日・釜山BEXCO第2展示場1階、RED BRICK HOUSEブース。",
+  "newsGstar": "G-STAR 2026 出展レポート",
+  "newsGstarDetail": "ブースにお越しいただきありがとうございました。会場の声を整理し、チャージ攻撃の案内を改善します。",
   "newsPartner": "WILDPLANとRED BRICK HOUSEがパブリッシング契約を締結",
   "infoTitle": "ゲーム情報",
   "infoRelease": "発売日",

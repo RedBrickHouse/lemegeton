@@ -53,8 +53,8 @@
   "storyNext": "戦闘映像を見る",
   "realmTrap": "床の罠",
   "realmFissure": "赤い魔法陣",
-  "newsDev": "開発ノート第1回・敵が一斉に押し寄せるとき",
-  "newsDevDetail": "WILDPLANが、複数の敵を相手にする戦闘と、剣を振るう際の手応えをどのように磨いているか紹介します。",
+  "newsDev": "G-STARの声を反映する開発近況",
+  "newsDevDetail": "G-STARでいただいた意見を一つずつゲームに反映しています。変更点は準備が整い次第、Steamでお知らせします。",
   "credits": "開発：WILDPLAN　販売：RED BRICK HOUSE",
   "socialAlt": "燃える門の前の悪魔と銀髪の人物、Lemegetonのロゴ"
     },
@@ -79,8 +79,8 @@
       storyNext:"See Logan in combat",
       realmTrap:"Pressure plate",
       realmFissure:"Red sigils",
-      newsDev:"Dev diary · Building one-against-many combat",
-      newsDevDetail:"WILDPLAN on developing fights against multiple enemies."
+      newsDev:"Development update on G-STAR feedback",
+      newsDevDetail:"The team is applying feedback from G-STAR to the game, with further updates to follow on Steam when ready."
     },
     zh:{
       ...window.GAME_BODY?.zh, ...window.DEPTH_COPY?.zh, ...window.BUILD_COPY?.zh,
@@ -102,13 +102,13 @@
       storyNext:"查看洛根的战斗",
       realmTrap:"机关踏板",
       realmFissure:"红色法阵",
-      newsDev:"开发日志 · 打造以一敌多的战斗",
-      newsDevDetail:"WILDPLAN 分享如何设计与多个敌人同时交战的体验。"
+      newsDev:"结合G-STAR反馈的开发近况",
+      newsDevDetail:"团队正在逐步将G-STAR收到的意见落实到游戏中。改进内容准备就绪后将在Steam公布。"
     }
   };
   const steam = {ko:"koreana",en:"english",zh:"schinese",ja:"japanese"};
   const brandDemo = {
-    ja: ["ko", "낙인 성장"],
+    ja: ["ja", "烙印成長"],
     ko: ["ko", "낙인 성장"],
     en: ["en", "Brand Growth"],
     zh: ["zh-cn", "品牌增长"]
@@ -118,8 +118,13 @@
     const lang = Object.hasOwn(translations, value) ? value : "ko";
     const copy = translations[lang];
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
-    document.querySelectorAll('a[href="https://redbrickhouse.gg/"], a[href="https://redbrickhouse.gg/ja/"]').forEach(function (link) {
-      link.href = lang === "ja" ? "https://redbrickhouse.gg/ja/" : "https://redbrickhouse.gg/";
+    document.querySelectorAll('a[href^="https://redbrickhouse.gg/"]').forEach(function (link) {
+      const url = new URL(link.href);
+      if (!['/', '/en/', '/zh/', '/ja/'].includes(url.pathname)) return;
+      url.pathname = {ko:'/', en:'/en/', zh:'/zh/', ja:'/ja/'}[lang];
+      if (lang === 'ko') url.searchParams.set('lang', 'ko');
+      else url.searchParams.delete('lang');
+      link.href = url.href;
     });
     select.value = lang;
     for (const node of document.querySelectorAll("[data-copy-lang]")) node.lang = lang === "ja" ? "ja" : "en";
@@ -339,7 +344,8 @@
 
   let saved;
   try {saved = localStorage.getItem("lemegeton-language");} catch {}
-  setLanguage(new URLSearchParams(location.search).get("lang") || saved);
+  const query = new URLSearchParams(location.search).get("lang");
+  setLanguage(Object.hasOwn(translations, query) ? query : Object.hasOwn(translations, saved) ? saved : /^ja(?:-|$)/i.test(navigator.language || "") ? "ja" : "ko");
   select.addEventListener("change",() => {
     setLanguage(select.value);
     try {localStorage.setItem("lemegeton-language",select.value);} catch {}
